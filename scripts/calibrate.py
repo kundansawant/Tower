@@ -15,7 +15,7 @@ from src.controller.adb_input import ADBController
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Calibrate RoyaleRL ADB tap coordinates on the connected device.")
+    parser = argparse.ArgumentParser(description="Calibrate Tower ADB tap coordinates on the connected device.")
     parser.add_argument("--config", type=str, default=None, help="Path to YAML config file.")
     parser.add_argument(
         "--dry-run",

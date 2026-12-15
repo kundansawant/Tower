@@ -1,4 +1,4 @@
-"""ADB input controller and 18x32 arena coordinate mapper for RoyaleRL."""
+"""ADB input controller and 18x32 arena coordinate mapper for Tower."""
 
 from __future__ import annotations
 

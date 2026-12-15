@@ -14,7 +14,7 @@ from sb3_contrib.common.wrappers import ActionMasker
 from scripts.run_random_agent import sample_valid_action
 from src.config import load_config
 from src.controller.adb_input import ADBController
-from src.env.clash_env import OBS_DIM, ClashRoyaleEnv, build_observation, compute_step_reward
+from src.env.clash_env import OBS_DIM, TowerEnv, build_observation, compute_step_reward
 from src.storage.replay_buffer import EpisodeRollout, HDF5ReplayBuffer
 from src.train import train_loop
 from src.vision.entities import DetectedEntity
@@ -98,7 +98,7 @@ def test_action_masking_elixir_and_spells() -> None:
     cfg = load_config()
     # Elixir=3.5, no spells affordable -> only Knight(3) and NO_OP(4) valid; enemy side Y masked
     s_no_spell = _make_state(elixir=3.5, hand=["Knight", "Giant", "Fireball", "Musketeer"])
-    env = ClashRoyaleEnv(
+    env = TowerEnv(
         cfg,
         capture=_DummyCapture(),
         extractor=_ScriptedExtractor([s_no_spell, s_no_spell]),
@@ -114,7 +114,7 @@ def test_action_masking_elixir_and_spells() -> None:
 
     # With Arrows(3) affordable at elixir=3.5 -> all 32 Y rows unlocked
     s_with_spell = _make_state(elixir=3.5, hand=["Knight", "Giant", "Arrows", "Musketeer"])
-    env2 = ClashRoyaleEnv(
+    env2 = TowerEnv(
         cfg,
         capture=_DummyCapture(),
         extractor=_ScriptedExtractor([s_with_spell, s_with_spell]),
@@ -148,7 +148,7 @@ def test_env_episode_and_random_agent_sampling() -> None:
         _make_state(ScreenState.IN_BATTLE, elixir=5.0, enemy_left=0.8),
         _make_state(ScreenState.MATCH_OVER, elixir=0.0, enemy_left=0.0),
     ]
-    env = ClashRoyaleEnv(
+    env = TowerEnv(
         cfg,
         capture=_DummyCapture(),
         extractor=_ScriptedExtractor(states),
@@ -224,7 +224,7 @@ def test_maskable_ppo_inter_match_training_and_eval(tmp_path: Path) -> None:
         _make_state(ScreenState.IN_BATTLE, elixir=4.0, enemy_left=0.4),
         _make_state(ScreenState.MATCH_OVER, elixir=0.0, enemy_left=0.0),
     ]
-    base_env = ClashRoyaleEnv(
+    base_env = TowerEnv(
         cfg,
         capture=_DummyCapture(),
         extractor=_LoopingExtractor(episode_states),
@@ -234,7 +234,7 @@ def test_maskable_ppo_inter_match_training_and_eval(tmp_path: Path) -> None:
 
     # Train 2 episodes -> triggers inter-match update + checkpoint at episode 2
     train_loop(masked_env, cfg, episodes=2, eval_only=False)
-    ckpt = tmp_path / "ckpts" / "royalerl_ep_0002.zip"
+    ckpt = tmp_path / "ckpts" / "tower_ep_0002.zip"
     assert ckpt.is_file()
     assert (tmp_path / "logs" / "metrics.csv").is_file()
     assert HDF5ReplayBuffer(tmp_path / "buf.h5").list_episodes() == [1, 2]

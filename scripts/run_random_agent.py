@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from src.capture import create_capture
 from src.config import load_config
 from src.controller.adb_input import ADBController
-from src.env.clash_env import ClashRoyaleEnv
+from src.env.clash_env import TowerEnv
 from src.vision.state_extractor import StateExtractor
 
 
@@ -47,7 +47,7 @@ def main() -> int:
     capture = create_capture(cfg)
     extractor = StateExtractor(cfg)
     adb = ADBController(cfg)
-    env = ClashRoyaleEnv(cfg, capture=capture, extractor=extractor, adb=adb)
+    env = TowerEnv(cfg, capture=capture, extractor=extractor, adb=adb)
 
     try:
         for ep in range(1, args.episodes + 1):

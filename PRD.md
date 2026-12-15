@@ -1,6 +1,6 @@
-# Product Requirements Document (PRD): RoyaleRL
+# Product Requirements Document (PRD): Tower
 
-**Project Name:** RoyaleRL — Autonomous Self-Learning Clash Royale Agent  
+**Project Name:** Tower — Autonomous Self-Learning Clash Royale Agent  
 **Target IDE:** Antigravity IDE (Agentic Python Workspace)  
 **Target Hardware:** Windows OS, Intel Core i3 (CPU-only / Integrated Graphics), 8 GB RAM  
 
@@ -145,7 +145,7 @@ Execute development module by module in the following order:
    - Implement the screen state classifier, elixir reader, card template matcher, entity detector (ONNX YOLOv8n), and tower HP estimator.
    - Build a debug overlay window displaying live detected tiles, entities, elixir, and tower HP bars.
 3. **Milestone 3 — Custom Gymnasium Env & Random Agent:**
-   - Wrap Vision + ADB into `ClashRoyaleEnv` with dynamic action masking and reward calculation.
+   - Wrap Vision + ADB into `TowerEnv` with dynamic action masking and reward calculation.
    - Execute `10` automated Training Camp matches using a random valid masked policy.
 4. **Milestone 4 — MaskablePPO Self-Learning Loop:**
    - Integrate `sb3-contrib` `MaskablePPO` and post-match replay buffer updates.

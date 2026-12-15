@@ -1,4 +1,4 @@
-"""Typed configuration loader for RoyaleRL."""
+"""Typed configuration loader for Tower."""
 
 from __future__ import annotations
 

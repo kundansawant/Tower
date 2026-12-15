@@ -3,9 +3,9 @@ requires = ["setuptools>=68.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "royale-rl"
+name = "tower"
 version = "0.1.0"
-description = "Autonomous self-learning Clash Royale RL + CV agent optimized for local CPU inference"
+description = "Tower — autonomous self-learning RL + CV agent optimized for local CPU inference"
 readme = "PRD.md"
 requires-python = ">=3.10,<3.12"
 dependencies = [

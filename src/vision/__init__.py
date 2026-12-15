@@ -1,4 +1,4 @@
-"""Computer Vision perception modules for RoyaleRL."""
+"""Computer Vision perception modules for Tower."""
 
 from src.vision.cards import CardClassifier
 from src.vision.elixir import ElixirParser

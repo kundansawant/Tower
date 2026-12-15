@@ -1,6 +1,6 @@
 # Tower
 
-**RoyaleRL** — autonomous, self-learning Clash Royale agent (Reinforcement Learning + Computer Vision), built to run locally on a low-end Windows laptop (Intel i3 / 8 GB RAM). See `PRD.md` for the full requirements.
+**Tower** — autonomous, self-learning Clash Royale agent (Reinforcement Learning + Computer Vision), built to run locally on a low-end Windows laptop (Intel i3 / 8 GB RAM). See `PRD.md` for the full requirements.
 
 Pipeline: **phone screen (ADB screencap) → OpenCV vision state → MaskablePPO policy → ADB two-tap deploy**, with inter-match-only training updates.
 
@@ -31,7 +31,7 @@ adb shell wm size  # record the native resolution, e.g. Physical size: 1080x2400
 
 ### 3. PC — Python environment (3.10 or 3.11; project requires <3.12)
 ```powershell
-cd "C:\Users\admin\Documents\Timepass\Royal Rl"
+cd "C:\Users\admin\Documents\Timepass\Tower"
 py -3.10 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install torch --index-url https://download.pytorch.org/whl/cpu

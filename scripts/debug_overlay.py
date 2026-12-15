@@ -154,7 +154,7 @@ def render_overlay(
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Live CV debug overlay for RoyaleRL.")
+    parser = argparse.ArgumentParser(description="Live CV debug overlay for Tower.")
     parser.add_argument("--config", type=str, default=None, help="Path to YAML config.")
     parser.add_argument("--synthetic", action="store_true", help="Render synthetic battle frame without an emulator.")
     parser.add_argument("--image", type=str, default=None, help="Run overlay once on a saved screenshot path.")
@@ -189,7 +189,7 @@ def main() -> int:
             cv2.imwrite(str(out_path), overlay)
             print(f"Saved overlay preview to {out_path}")
         else:
-            cv2.imshow("RoyaleRL Debug Overlay (press any key to close)", overlay)
+            cv2.imshow("Tower Debug Overlay (press any key to close)", overlay)
             cv2.waitKey(0)
             cv2.destroyAllWindows()
         return 0
@@ -201,7 +201,7 @@ def main() -> int:
             grabbed = cap.grab(pace=True)
             state = extractor.extract(grabbed.image_bgr, force_full=True)
             overlay = render_overlay(grabbed.image_bgr, state, cfg, capture_ms=grabbed.capture_ms)
-            cv2.imshow("RoyaleRL Debug Overlay", overlay)
+            cv2.imshow("Tower Debug Overlay", overlay)
             if (cv2.waitKey(1) & 0xFF) == ord("q"):
                 break
         cv2.destroyAllWindows()

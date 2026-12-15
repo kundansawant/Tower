@@ -23,12 +23,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from src.capture import create_capture
 from src.config import AppConfig, load_config
 from src.controller.adb_input import ADBController
-from src.env.clash_env import ClashRoyaleEnv
+from src.env.clash_env import TowerEnv
 from src.storage.replay_buffer import EpisodeRollout, HDF5ReplayBuffer
 from src.vision.state_extractor import StateExtractor
 
 
-def _mask_fn(env: ClashRoyaleEnv) -> np.ndarray:
+def _mask_fn(env: TowerEnv) -> np.ndarray:
     return env.action_masks()
 
 
@@ -37,11 +37,11 @@ def build_masked_env(
     match_mode: str = "training_camp",
     dry_run: bool = False,
 ) -> ActionMasker:
-    """Construct ClashRoyaleEnv wrapped with sb3-contrib ActionMasker."""
+    """Construct TowerEnv wrapped with sb3-contrib ActionMasker."""
     capture = create_capture(cfg)
     extractor = StateExtractor(cfg)
     adb = ADBController(cfg, dry_run=dry_run)
-    base_env = ClashRoyaleEnv(cfg, capture=capture, extractor=extractor, adb=adb, match_mode=match_mode)
+    base_env = TowerEnv(cfg, capture=capture, extractor=extractor, adb=adb, match_mode=match_mode)
     return ActionMasker(base_env, _mask_fn)
 
 
@@ -205,7 +205,7 @@ def train_loop(
             update_ms = (time.perf_counter() - t0) * 1000.0
 
             if ep % cfg.training.checkpoint_every_episodes == 0:
-                save_path = ckpt_dir / f"royalerl_ep_{ep:04d}.zip"
+                save_path = ckpt_dir / f"tower_ep_{ep:04d}.zip"
                 model.save(str(save_path))
 
         rss_mb = psutil.Process(os.getpid()).memory_info().rss / (1024 * 1024)
@@ -235,12 +235,12 @@ def train_loop(
         )
 
     if not eval_only:
-        model.save(str(ckpt_dir / "royalerl_latest.zip"))
+        model.save(str(ckpt_dir / "tower_latest.zip"))
     return model
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Train or evaluate RoyaleRL MaskablePPO locally.")
+    parser = argparse.ArgumentParser(description="Train or evaluate Tower MaskablePPO locally.")
     parser.add_argument("--config", type=str, default=None, help="Path to YAML config.")
     parser.add_argument("--episodes", type=int, default=200, help="Number of matches to run.")
     parser.add_argument("--mode", type=str, default="training_camp", choices=["training_camp", "ladder"])

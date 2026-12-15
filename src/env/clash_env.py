@@ -131,7 +131,7 @@ def compute_step_reward(
     return float(round(reward, 5))
 
 
-class ClashRoyaleEnv(gym.Env):
+class TowerEnv(gym.Env):
     """Gymnasium wrapper connecting Vision Engine and ADB Controller."""
 
     metadata = {"render_modes": []}
@@ -174,7 +174,7 @@ class ClashRoyaleEnv(gym.Env):
 
     def _grab_state(self, pace: bool = True, force_full: bool = False) -> GameState:
         if self.capture is None:
-            raise RuntimeError("No FrameSource configured on ClashRoyaleEnv.")
+            raise RuntimeError("No FrameSource configured on TowerEnv.")
         grabbed = self.capture.grab(pace=pace)
         return self.extractor.extract(grabbed.image_bgr, force_full=force_full)
 
