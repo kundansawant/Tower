@@ -1,0 +1,19 @@
+# Install CPU-only PyTorch first to keep RAM/disk lean on Intel i3 (8 GB RAM):
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch>=2.1
+
+numpy>=1.24
+pyyaml>=6.0
+opencv-python>=4.8
+mss>=9.0
+pygetwindow>=0.0.9
+pywin32>=306; sys_platform == "win32"
+onnxruntime>=1.16
+gymnasium>=0.29
+stable-baselines3>=2.2
+sb3-contrib>=2.2
+h5py>=3.10
+psutil>=5.9
+tensorboard>=2.15
+pytest>=7.4

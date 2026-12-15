@@ -1,0 +1,117 @@
+emulator:
+  # Canonical vision processing size. ADB capture always resizes device
+  # frames to this size; tap coordinates are computed separately from the
+  # device's native resolution (queried via `adb shell wm size`).
+  # Supported window title substrings (first match wins, window capture only)
+  window_titles:
+    - "BlueStacks App Player"
+    - "BlueStacks"
+    - "LDPlayer"
+  target_width: 540
+  target_height: 960
+  target_fps: 30
+  decision_hz: 10
+
+capture:
+  # "adb" = real phone/emulator over ADB (USB recommended, see adb.serial).
+  # "window" = legacy PC window capture via mss (emulator only).
+  mode: "adb"
+
+adb:
+  # Leave executable_path empty to auto-detect adb / HD-Adb.exe on PATH or common install paths
+  executable_path: ""
+  # USB phone: leave empty to auto-detect the first device from `adb devices`.
+  # Pin a specific device by setting its serial (e.g. "R58M1234567") or a
+  # WiFi ADB target (e.g. "192.168.1.20:5555").
+  serial: ""
+  host: "127.0.0.1"
+  port: 5555
+  tap_delay_ms: 25          # Delay between card select tap and arena deploy tap (<40ms target)
+  command_timeout_s: 3.0
+
+# Normalized [0.0, 1.0] coordinates relative to the device viewport.
+# MUST be recalibrated on real phone frames (Step 9 in README) before live play.
+layout:
+  # 18 x 32 tile arena bounding box
+  arena_box:
+    x_min: 0.055
+    y_min: 0.135
+    x_max: 0.945
+    y_max: 0.770
+  grid_cols: 18
+  grid_rows: 32
+  river_row: 16             # Friendly side: rows 16..31, Enemy side: rows 0..15
+
+  # Center points for the 4 active hand card slots (left -> right)
+  card_slots:
+    - [0.275, 0.875]
+    - [0.455, 0.875]
+    - [0.635, 0.875]
+    - [0.815, 0.875]
+
+  # Bounding box for the "Next" card preview slot
+  next_card_box: [0.065, 0.885, 0.145, 0.955]
+
+  # 10-segment elixir bar horizontal span and y-center
+  elixir_bar:
+    x_start: 0.235
+    x_end: 0.920
+    y_center: 0.972
+
+  # Normalized [x_min, y_min, x_max, y_max] ROIs for 6 tower HP bars
+  tower_hp_bars:
+    enemy_left:    [0.185, 0.195, 0.295, 0.210]
+    enemy_king:    [0.440, 0.085, 0.560, 0.100]
+    enemy_right:   [0.705, 0.195, 0.815, 0.210]
+    friendly_left: [0.185, 0.680, 0.295, 0.695]
+    friendly_king: [0.440, 0.790, 0.560, 0.805]
+    friendly_right: [0.705, 0.680, 0.815, 0.695]
+
+  # Menu navigation normalized tap coordinates
+  menu_taps:
+    battle_button:        [0.500, 0.740]
+    training_camp_menu:   [0.850, 0.160]
+    training_camp_button: [0.500, 0.500]
+    match_over_ok:        [0.500, 0.875]
+    dismiss_popup:        [0.500, 0.920]
+
+# Phase 1 locked 8-card training deck (FR-B3 & NFR Deck Constraint)
+deck:
+  - name: "Giant"
+    cost: 5
+    kind: "troop"
+  - name: "Knight"
+    cost: 3
+    kind: "troop"
+  - name: "Musketeer"
+    cost: 4
+    kind: "troop"
+  - name: "Mini P.E.K.K.A"
+    cost: 4
+    kind: "troop"
+  - name: "Archers"
+    cost: 3
+    kind: "troop"
+  - name: "Bomber"
+    cost: 3
+    kind: "troop"
+  - name: "Arrows"
+    cost: 3
+    kind: "spell"
+  - name: "Fireball"
+    cost: 4
+    kind: "spell"
+
+vision:
+  entity_detector: "opencv" # "onnx" when models/yolov8n_clash.onnx is available, else "opencv"
+  onnx_model_path: "models/yolov8n_clash.onnx"
+  onnx_threads: 2
+  template_match_threshold: 0.72
+
+training:
+  algorithm: "MaskablePPO"
+  net_arch: [256, 256]
+  checkpoint_every_episodes: 10
+  replay_buffer_path: "data/replay_buffer.h5"
+  checkpoint_dir: "checkpoints"
+  log_dir: "logs"

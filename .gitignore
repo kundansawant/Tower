@@ -1,0 +1,20 @@
+# Python environment / caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Runtime data (regenerated locally, not source)
+data/
+checkpoints/
+logs/
+*.h5
+*.zip
+
+# Model weights (large local artifacts)
+models/*.onnx
+
+# Local screenshots / calibration dumps at repo root
+screentest.png
+frame_*.png
